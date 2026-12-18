@@ -24,34 +24,34 @@ WEEKDAY_BAR_WIDTH = 20
 LANGUAGE_BAR_WIDTH = 24
 PERIOD_ORDER = ("morning", "afternoon", "evening", "night")
 PERIOD_LABELS = {
-    "morning": "🌞 Morning / 上午 (06-12)",
-    "afternoon": "🌆 Afternoon / 下午 (12-18)",
-    "evening": "🌃 Evening / 傍晚 (18-24)",
-    "night": "🌙 Late night / 深夜 (00-06)",
+    "morning": "🌞 Morning (06-12)",
+    "afternoon": "🌆 Afternoon (12-18)",
+    "evening": "🌃 Evening (18-24)",
+    "night": "🌙 Late night (00-06)",
 }
 PERIOD_SHORT_LABELS = {
-    "morning": "Morning / 上午 🌅",
-    "afternoon": "Afternoon / 下午 ☀️",
-    "evening": "Evening / 傍晚 🌆",
-    "night": "Late night / 深夜 🌙",
+    "morning": "Morning 🌅",
+    "afternoon": "Afternoon ☀️",
+    "evening": "Evening 🌆",
+    "night": "Late night 🌙",
 }
 DAY_LABELS = (
-    "🐔 Monday / 周一",
-    "🐱 Tuesday / 周二",
-    "🐶 Wednesday / 周三",
-    "🐮 Thursday / 周四",
-    "🐯 Friday / 周五",
-    "🐰 Saturday / 周六",
-    "🐲 Sunday / 周日",
+    "🐔 Monday",
+    "🐱 Tuesday",
+    "🐶 Wednesday",
+    "🐮 Thursday",
+    "🐯 Friday",
+    "🐰 Saturday",
+    "🐲 Sunday",
 )
 DAY_SHORT_LABELS = (
-    "Monday / 周一",
-    "Tuesday / 周二",
-    "Wednesday / 周三",
-    "Thursday / 周四",
-    "Friday / 周五",
-    "Saturday / 周六",
-    "Sunday / 周日",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
 )
 ZERO_WIDTH_CHARS = {"\ufe0e", "\ufe0f"}
 
@@ -224,7 +224,7 @@ def format_bytes(value: int) -> str:
 
 def language_bar(language_counts: Counter[str], width: int = 12) -> str:
     if not language_counts:
-        return "No public language data available yet. / 暂无公开语言数据。"
+        return "No public language data available yet."
 
     sorted_languages = language_counts.most_common()
     displayed = sorted_languages[:4]
@@ -308,15 +308,15 @@ def render_stats(
 |:---:|:---:|:---:|
 | {PERIOD_SHORT_LABELS[most_active_period] if total_commits else "N/A"} | {DAY_SHORT_LABELS[most_active_day] if total_commits else "N/A"} | {main_language} |
 
-### Time Distribution / 时段分布
+### Time Distribution
 
 {text_bar(time_items, total_commits, width=TIME_BAR_WIDTH)}
 
-### Weekday Distribution / 星期分布
+### Weekday Distribution
 
 {text_bar(day_items, total_commits, width=WEEKDAY_BAR_WIDTH)}
 
-### Language Distribution / 语言分布
+### Language Distribution
 
 {language_bar(language_counts, width=LANGUAGE_BAR_WIDTH)}"""
 
