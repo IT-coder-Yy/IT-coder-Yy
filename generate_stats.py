@@ -24,6 +24,7 @@ TIME_BAR_WIDTH = 15
 WEEKDAY_BAR_WIDTH = 20
 LANGUAGE_BAR_WIDTH = 24
 BAR_UNIT_PX = 8
+BAR_GAP = " " * 7
 PERIOD_ORDER = ("morning", "afternoon", "evening", "night")
 PERIOD_LABELS = {
     "morning": "🌞 Morning (06-12)",
@@ -209,8 +210,10 @@ def progress_bar(value: int, total: int, width: int) -> str:
     )
 
 
-def text_bar(items: list[tuple[str, int]], total: int, width: int = 12) -> str:
-    label_width = max(visual_width(label) for label, _ in items) + 2
+def text_bar(
+    items: list[tuple[str, int]], total: int, width: int = 12, *, min_label_width: int = 0
+) -> str:
+    label_width = max(min_label_width, max(visual_width(label) for label, _ in items) + 2)
     lines = []
 
     for label, value in items:
@@ -219,7 +222,7 @@ def text_bar(items: list[tuple[str, int]], total: int, width: int = 12) -> str:
         value_text = f"{value} Commit" + ("s" if value != 1 else "")
         lines.append(
             f"{escape(pad_visual(label, label_width))}"
-            f"{value_text:>12}  {bar}  {percentage:5.1f} %"
+            f"{value_text:>12}{BAR_GAP}{bar}  {percentage:5.1f} %"
         )
 
     return "<pre>\n" + "\n".join(lines) + "\n</pre>"
@@ -245,14 +248,14 @@ def language_bar(language_counts: Counter[str], width: int = 12) -> str:
         displayed.append(("Other", remaining))
 
     total = sum(language_counts.values())
-    label_width = max(visual_width(label) for label, _ in displayed) + 2
+    label_width = max(17, max(visual_width(label) for label, _ in displayed) + 2)
     lines = []
     for label, value in displayed:
         percentage = value / total * 100 if total else 0.0
         bar = progress_bar(value, total, width)
         lines.append(
             f"{escape(pad_visual(label, label_width))}"
-            f"{format_bytes(value):>10}  {bar}  {percentage:5.1f} %"
+            f"{format_bytes(value):>10}{BAR_GAP}{bar}  {percentage:5.1f} %"
         )
 
     return "<pre>\n" + "\n".join(lines) + "\n</pre>"
@@ -319,11 +322,11 @@ def render_stats(
 
 ### Time Distribution
 
-{text_bar(time_items, total_commits, width=TIME_BAR_WIDTH)}
+{text_bar(time_items, total_commits, width=TIME_BAR_WIDTH, min_label_width=25)}
 
 ### Weekday Distribution
 
-{text_bar(day_items, total_commits, width=WEEKDAY_BAR_WIDTH)}
+{text_bar(day_items, total_commits, width=WEEKDAY_BAR_WIDTH, min_label_width=19)}
 
 ### Language Distribution
 
