@@ -107,12 +107,17 @@ def fetch_commits(username: str, token: str) -> list[dict[str, Any]]:
         params = urllib.parse.urlencode(
             {"q": query, "sort": "author-date", "order": order, "per_page": 100, "page": page}
         )
-        payload = request_json(f"https://api.github.com/search/commits?{params}", token)
-        if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
-            raise RuntimeError("GitHub Commit Search API returned an unexpected response")
-        if payload["incomplete_results"]:
-            raise RuntimeError("GitHub commit search was incomplete; keeping the existing README")
-        return payload
+        for attempt in range(1, 4):
+            # GitHub allows 30 authenticated searches per minute, or 10 without a token.
+            time.sleep((2 if token else 6) * attempt)
+            payload = request_json(f"https://api.github.com/search/commits?{params}", token)
+            if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
+                raise RuntimeError("GitHub Commit Search API returned an unexpected response")
+            if not payload["incomplete_results"] and payload["items"]:
+                return payload
+            reason = "incomplete" if payload["incomplete_results"] else "empty"
+            print(f"Commit search {reason} (attempt {attempt}/3): {query}, {order}, page {page}")
+        raise RuntimeError("GitHub commit search failed; keeping the existing README")
 
     while pending:
         query = pending.pop()
