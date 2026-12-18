@@ -69,16 +69,31 @@ def github_headers(token: str) -> dict[str, str]:
 
 def request_json(url: str, token: str, retries: int = 3) -> Any:
     request = urllib.request.Request(url, headers=github_headers(token))
-    last_error: Exception | None = None
+    last_error = ""
 
     for attempt in range(1, retries + 1):
+        delay = attempt * 2
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
                 return json.load(response)
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as error:
-            last_error = error
-            if attempt < retries:
-                time.sleep(attempt * 2)
+        except urllib.error.HTTPError as error:
+            remaining = error.headers.get("X-RateLimit-Remaining")
+            reset = error.headers.get("X-RateLimit-Reset", "")
+            retry_after = error.headers.get("Retry-After", "")
+            message = error.read(512).decode(errors="replace")
+            last_error = f"{error} (remaining={remaining}): {message!r}"
+            if retry_after.isdigit():
+                delay = max(delay, int(retry_after))
+            elif remaining == "0" and reset.isdigit():
+                delay = max(delay, int(reset) - int(time.time()) + 1)
+            elif error.code == 429 or remaining == "0" or "rate limit" in message.lower():
+                delay = 60 * 2 ** (attempt - 1)
+        except (urllib.error.URLError, TimeoutError) as error:
+            last_error = str(error)
+
+        if attempt < retries:
+            print(f"{last_error}. Retrying in {delay}s (attempt {attempt}/{retries}).")
+            time.sleep(delay)
 
     raise RuntimeError(f"GitHub API request failed for {url}: {last_error}")
 
