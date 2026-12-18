@@ -11,6 +11,7 @@ import urllib.parse
 import urllib.request
 from collections import Counter
 from datetime import datetime, timedelta, timezone
+from html import escape
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -22,6 +23,7 @@ DEFAULT_TIMEZONE = "Asia/Shanghai"
 TIME_BAR_WIDTH = 15
 WEEKDAY_BAR_WIDTH = 20
 LANGUAGE_BAR_WIDTH = 24
+BAR_UNIT_PX = 8
 PERIOD_ORDER = ("morning", "afternoon", "evening", "night")
 PERIOD_LABELS = {
     "morning": "🌞 Morning (06-12)",
@@ -194,23 +196,33 @@ def pad_visual(value: str, target_width: int) -> str:
     return value + " " * max(target_width - visual_width(value), 1)
 
 
+def progress_bar(value: int, total: int, width: int) -> str:
+    filled = round(width * value / total) if total else 0
+    if value and not filled:
+        filled = 1
+    parts = (("fill", filled), ("stripes", width - filled))
+    return "".join(
+        f'<img src="./assets/bar-{name}.svg" width="{units * BAR_UNIT_PX}" '
+        'height="16" align="absmiddle" alt="">'
+        for name, units in parts
+        if units > 0
+    )
+
+
 def text_bar(items: list[tuple[str, int]], total: int, width: int = 12) -> str:
     label_width = max(visual_width(label) for label, _ in items) + 2
     lines = []
 
     for label, value in items:
         percentage = value / total * 100 if total else 0.0
-        filled = round(width * value / total) if total else 0
-        if value and not filled:
-            filled = 1
-        bar = "█" * filled + "░" * (width - filled)
+        bar = progress_bar(value, total, width)
         value_text = f"{value} Commit" + ("s" if value != 1 else "")
         lines.append(
-            f"{pad_visual(label, label_width)}"
+            f"{escape(pad_visual(label, label_width))}"
             f"{value_text:>12}  {bar}  {percentage:5.1f} %"
         )
 
-    return "```text\n" + "\n".join(lines) + "\n```"
+    return "<pre>\n" + "\n".join(lines) + "\n</pre>"
 
 
 def format_bytes(value: int) -> str:
@@ -237,16 +249,13 @@ def language_bar(language_counts: Counter[str], width: int = 12) -> str:
     lines = []
     for label, value in displayed:
         percentage = value / total * 100 if total else 0.0
-        filled = round(width * value / total) if total else 0
-        if value and not filled:
-            filled = 1
-        bar = "█" * filled + "░" * (width - filled)
+        bar = progress_bar(value, total, width)
         lines.append(
-            f"{pad_visual(label, label_width)}"
+            f"{escape(pad_visual(label, label_width))}"
             f"{format_bytes(value):>10}  {bar}  {percentage:5.1f} %"
         )
 
-    return "```text\n" + "\n".join(lines) + "\n```"
+    return "<pre>\n" + "\n".join(lines) + "\n</pre>"
 
 
 def analyze_commits(
