@@ -109,7 +109,7 @@ def fetch_commits(username: str, token: str) -> list[dict[str, Any]]:
         )
         for attempt in range(1, 4):
             # GitHub allows 30 authenticated searches per minute, or 10 without a token.
-            time.sleep((2 if token else 6) * attempt)
+            time.sleep(6 * attempt)
             payload = request_json(f"https://api.github.com/search/commits?{params}", token)
             if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
                 raise RuntimeError("GitHub Commit Search API returned an unexpected response")
