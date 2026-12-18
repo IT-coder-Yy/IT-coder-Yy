@@ -68,10 +68,6 @@ How can we make AI systems more useful, reliable, and natural to work with—not
 
 > Automatically updated by GitHub Actions · Last updated: 2026-12-18 02:37 UTC · Asia/Shanghai
 
-Based on **1286** public commits by this author / 基于该作者的 **1286** 条公开 Commit：
-
-统计全部可检索的默认分支提交，按作者时间统计，同一提交只计一次；包含署名为本账号的自动提交。语言分布为相关仓库的代码体量。
-
 | Most Active Time | Most Productive Day | Main Language |
 |:---:|:---:|:---:|
 | Afternoon / 下午 ☀️ | Friday / 周五 | Python |

@@ -304,10 +304,6 @@ def render_stats(
 
 > Automatically updated by GitHub Actions · Last updated: {updated_at} · {timezone_name}
 
-Based on **{total_commits}** public commits by this author / 基于该作者的 **{total_commits}** 条公开 Commit：
-
-统计全部可检索的默认分支提交，按作者时间统计，同一提交只计一次；包含署名为本账号的自动提交。语言分布为相关仓库的代码体量。
-
 | Most Active Time | Most Productive Day | Main Language |
 |:---:|:---:|:---:|
 | {PERIOD_SHORT_LABELS[most_active_period] if total_commits else "N/A"} | {DAY_SHORT_LABELS[most_active_day] if total_commits else "N/A"} | {main_language} |
