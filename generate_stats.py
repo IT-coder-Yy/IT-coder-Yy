@@ -313,7 +313,7 @@ def render_stats(
 
 > Automatically updated by GitHub Actions · Last updated: {updated_at} · {timezone_name}
 
-| Most Active Time | Most Productive Day | Main Language |
+| &emsp;Most Active Time&emsp; | &emsp;Most Productive Day&emsp; | &emsp;Main Language&emsp; |
 |:---:|:---:|:---:|
 | {PERIOD_SHORT_LABELS[most_active_period] if total_commits else "N/A"} | {DAY_SHORT_LABELS[most_active_day] if total_commits else "N/A"} | {main_language} |
 

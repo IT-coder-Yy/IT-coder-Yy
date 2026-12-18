@@ -68,7 +68,7 @@ How can we make AI systems more useful, reliable, and natural to work with—not
 
 > Automatically updated by GitHub Actions · Last updated: 2026-12-18 03:19 UTC · Asia/Shanghai
 
-| Most Active Time | Most Productive Day | Main Language |
+| &emsp;Most Active Time&emsp; | &emsp;Most Productive Day&emsp; | &emsp;Main Language&emsp; |
 |:---:|:---:|:---:|
 | Afternoon ☀️ | Friday | Python |
 
