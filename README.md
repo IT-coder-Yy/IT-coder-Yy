@@ -30,7 +30,7 @@ How can we make AI systems more useful, reliable, and natural to work with—not
 
 ***
 
-> 把智能变成真正可用的工具
+> Turning AI into genuinely useful tools.
 
 ***
 
