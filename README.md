@@ -39,6 +39,57 @@ How can we make AI systems more useful, reliable, and natural to work with—not
 </tr>
 </table>
 
+## Open Source Contributions
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <a href="https://github.com/farion1231/cc-switch"><kbd><br>
+        <img src="https://api.iconify.design/lucide/toggle-right.svg?color=%23276BD9" width="260" height="31" align="absmiddle" alt=""><br><br>
+        <strong>cc-switch</strong><br><br>
+        <img src="https://img.shields.io/github/stars/farion1231/cc-switch?style=flat&amp;label=%E2%98%85&amp;labelColor=FFEABB&amp;color=FFEABB" height="21" align="absmiddle" alt="Stars"><br><br>
+      </kbd></a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://github.com/pierridotite/mobile-agent-testers"><kbd><br>
+        <img src="https://api.iconify.design/lucide/smartphone.svg?color=%23088C89" width="260" height="31" align="absmiddle" alt=""><br><br>
+        <strong>mobile-agent-testers</strong><br><br>
+        <img src="https://img.shields.io/github/stars/pierridotite/mobile-agent-testers?style=flat&amp;label=%E2%98%85&amp;labelColor=FFEABB&amp;color=FFEABB" height="21" align="absmiddle" alt="Stars"><br><br>
+      </kbd></a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://github.com/eugeniughelbur/obsidian-second-brain"><kbd><br>
+        <img src="https://api.iconify.design/lucide/layers.svg?color=%238957E5" width="260" height="31" align="absmiddle" alt=""><br><br>
+        <strong>obsidian-second-brain</strong><br><br>
+        <img src="https://img.shields.io/github/stars/eugeniughelbur/obsidian-second-brain?style=flat&amp;label=%E2%98%85&amp;labelColor=FFEABB&amp;color=FFEABB" height="21" align="absmiddle" alt="Stars"><br><br>
+      </kbd></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">
+      <a href="https://github.com/AdamPlatin123/dsh-plugin-radar"><kbd><br>
+        <img src="https://api.iconify.design/lucide/terminal.svg?color=%23C26D12" width="260" height="31" align="absmiddle" alt=""><br><br>
+        <strong>dsh-plugin-radar</strong><br><br>
+        <img src="https://img.shields.io/github/stars/AdamPlatin123/dsh-plugin-radar?style=flat&amp;label=%E2%98%85&amp;labelColor=FFEABB&amp;color=FFEABB" height="21" align="absmiddle" alt="Stars"><br><br>
+      </kbd></a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://github.com/shuxiachai/academic-commercialization-agent"><kbd><br>
+        <img src="https://api.iconify.design/lucide/graduation-cap.svg?color=%233879BD" width="260" height="31" align="absmiddle" alt=""><br><br>
+        <strong>academic-commercialization-agent</strong><br><br>
+        <img src="https://img.shields.io/github/stars/shuxiachai/academic-commercialization-agent?style=flat&amp;label=%E2%98%85&amp;labelColor=FFEABB&amp;color=FFEABB" height="21" align="absmiddle" alt="Stars"><br><br>
+      </kbd></a>
+    </td>
+    <td width="33%" align="center">
+      <a href="https://github.com/srpadmanabhuni/agentest"><kbd><br>
+        <img src="https://api.iconify.design/lucide/circle-check-big.svg?color=%23198755" width="260" height="31" align="absmiddle" alt=""><br><br>
+        <strong>agentest</strong><br><br>
+        <img src="https://img.shields.io/github/stars/srpadmanabhuni/agentest?style=flat&amp;label=%E2%98%85&amp;labelColor=FFEABB&amp;color=FFEABB" height="21" align="absmiddle" alt="Stars"><br><br>
+      </kbd></a>
+    </td>
+  </tr>
+</table>
+
 <table style="border-color: transparent;" cellspacing="0">
 <tr>
 <td valign="top" width="64%">
