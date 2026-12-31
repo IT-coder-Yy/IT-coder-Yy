@@ -163,34 +163,6 @@ Other                2.8 MB       <img src="./assets/bar-fill.svg" width="8" hei
 </tr>
 </table>
 
-<table style="border-color: transparent;" cellspacing="0">
-<tr>
-<td valign="top" width="34%">
-
-### Direction
-
-AI as an engineering material.
-
-I am interested in the tools, interfaces, memory, and infrastructure that turn intelligence into dependable software.
-
-</td>
-<td valign="top" width="33%">
-
-### Experiments
-
-Small, runnable systems first.
-
-Build it, test it, break it, understand it, and keep shaping it until the idea becomes useful.
-
-</td>
-<td valign="top" width="33%">
-
-<img src="./github-metrics.svg" alt="GitHub profile metrics" />
-
-</td>
-</tr>
-</table>
-
 <h2 align="center">Contribution Snake</h2>
 
 <picture>
